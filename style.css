@@ -381,3 +381,10 @@ footer p { margin: 0 0 8px; }
   .cv dd a { color: #000; text-decoration: none; }
   .chips li { background: none; border: 1px solid #999; color: #000; }
 }
+@media (max-width: 800px) {
+  .cv .baris {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 16px 18px;
+  }
+}
