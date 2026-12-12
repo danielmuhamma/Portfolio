@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hasil Web | Muhammad Danil</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="hero-mini">
+    <div class="teks-mini">
+      <p class="info"><a href="../">Muhammad Danil</a></p>
+      <h1>Hasil Web</h1>
+    </div>
+
+    <div class="video-kanan">
+      <video src="../karakter.mp4" poster="../karakter.jpg"
+             autoplay muted loop playsinline preload="auto"
+             aria-label="Karakter menyalakan korek untuk membakar rokok"></video>
+    </div>
+
+    <div data-menu></div>
+  </header>
+
+  <main>
+    <div id="daftar" class="grid"></div>
+  </main>
+
+  <footer data-footer></footer>
+
+  <script type="module">
+    import { tampilkan } from "../karya.js";
+    tampilkan("web", document.getElementById("daftar"));
+  </script>
+  <script type="module" src="../layout.js"></script>
+</body>
+</html>

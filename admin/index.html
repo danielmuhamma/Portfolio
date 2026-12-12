@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="kecil">
+    <h1>Dashboard</h1>
+    <nav><a href="../">Ke web</a></nav>
+  </header>
+
+  <main>
+    <div class="panel" id="kotak-login" hidden>
+      <h2>Masuk</h2>
+      <form id="form-login">
+        <label>Email <input id="email" type="email" required autocomplete="username"></label>
+        <label>Password <input id="password" type="password" required autocomplete="current-password"></label>
+        <button type="submit">Masuk</button>
+        <p id="pesan-login"></p>
+      </form>
+    </div>
+
+    <div class="panel" id="kotak-panel" hidden>
+      <h2>Tambah karya</h2>
+     <form id="form-karya">
+  <label>Jenis
+    <select id="jenis">
+      <option value="animasi">Animasi</option>
+      <option value="web">Web</option>
+    </select>
+  </label>
+  <label>Judul <input id="judul" required></label>
+  <label><span id="label-link">Link</span> <input id="link" placeholder="https://..." required></label>
+  <label data-untuk="web">Link GitHub (opsional) <input id="github" placeholder="https://github.com/..."></label>
+  <label>Catatan <textarea id="catatan" rows="3"></textarea></label>
+  <button type="submit">Simpan</button>
+  <p id="pesan"></p>
+</form>
+      <h2>Daftar karya</h2>
+      <div id="daftar"></div>
+      <button type="button" id="keluar">Keluar</button>
+    </div>
+    <div class="panel" id="kotak-cv" hidden>
+  <h2>Edit CV</h2>
+  <p class="sub">Yang dikosongin nggak ditampilin di web. Kolom berisi daftar: satu item per baris.</p>
+  <form id="form-cv">
+    <label>Nama lengkap <input id="cv-nama"></label>
+    <label>WhatsApp (kode negara + nomor, tanpa + dan tanpa 0 di depan, misal 6281234567890) <input id="cv-wa" inputmode="numeric"></label>
+    <label>Email <input id="cv-email" type="email"></label>
+    <label>Lokasi <input id="cv-lokasi" placeholder="Cairo, Mesir"></label>
+    <label>Profil singkat <textarea id="cv-profil" rows="4"></textarea></label>
+    <label>Pendidikan <textarea id="cv-pendidikan" rows="3" placeholder="Al-Azhar, Cairo, Mesir | Akidah Filsafat | 20XX - sekarang"></textarea></label>
+    <label>Pengalaman kerja <textarea id="cv-pengalaman" rows="3"></textarea></label>
+    <label>Keterampilan teknis <textarea id="cv-teknis" rows="4" placeholder="HTML&#10;CSS&#10;JavaScript (dasar)"></textarea></label>
+    <label>Keterampilan interpersonal <textarea id="cv-soft" rows="3"></textarea></label>
+    <label>Bahasa <textarea id="cv-bahasa" rows="3" placeholder="Indonesia: bahasa ibu"></textarea></label>
+    <label>Sertifikat <textarea id="cv-sertifikat" rows="3"></textarea></label>
+    <button type="submit">Simpan CV</button>
+    <p id="pesan-cv"></p>
+  </form>
+</div>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

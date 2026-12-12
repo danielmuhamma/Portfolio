@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Danil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hero-full">
+    <div class="teks-kiri">
+      <h1>Muhammad Danil</h1>
+      <p class="info"> University Al-Azhar, egypt cairo</p>
+      <p class="info">faculty of Teology and Philosophy</p>
+      <a class="lanjut" href="#tentang">More about me ↓</a>
+      <div class="sosmed" data-sosmed></div>
+    </div>
+  <div class="video-kanan">
+      <video src="karakter.mp4" poster="karakter.jpg"
+             autoplay muted loop playsinline preload="auto"
+             aria-label="Karakter menyalakan korek untuk membakar rokok"></video>
+    </div>
+    <div data-menu></div>
+  </div>
+  <section class="tentang" id="tentang">
+  <div class="tentang-atas">
+    <h2>About Me</h2>
+    <button type="button" class="tombol-cv" id="tombol-cv" hidden>Download(PDF)</button>
+  </div>
+  <p class="sub" id="cv-status">Loading...</p>
+  <dl class="cv" id="cv-isi"></dl>
+</section>
+<footer data-footer></footer>
+<script type="module" src="cv.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

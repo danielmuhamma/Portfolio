@@ -1,0 +1,383 @@
+/* =========================================
+   1. DASAR
+   ========================================= */
+:root {
+  --bg: #0f0d0b;
+  --card: #241811;
+  --card2: #3c2b1c;
+  --kayu: #56331a;
+  --krem: #cab38e;
+  --teks: #ebdfc4;
+  --aksen: #f2a54a;
+  --mint: #6fc2a8;
+  --latar:
+    radial-gradient(circle at 72% 50%, rgba(242, 165, 74, 0.5) 0%, rgba(242, 165, 74, 0) 42%),
+    linear-gradient(110deg, #0f0d0b 0%, #3c2b1c 38%, #56331a 62%, #b8742f 100%);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--teks);
+  margin: 0;
+  line-height: 1.6;
+}
+
+img, svg { max-width: 100%; height: auto; }
+
+h1 { font-size: clamp(1.6rem, 5vw, 2.5rem); margin: 0 0 10px; }
+h2 { color: var(--aksen); margin-top: 0; }
+
+a { color: var(--aksen); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+[hidden] { display: none !important; }
+
+
+/* =========================================
+   2. LANDING (index.html)
+   ========================================= */
+.hero-full {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  overflow: hidden;
+  background: var(--latar);
+}
+
+.teks-kiri {
+  align-self: center;
+  padding: 40px 40px 40px max(40px, 6vw);
+  position: relative;
+  z-index: 1;
+}
+
+.teks-kiri h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+
+.info { margin: 0 0 6px; font-size: 1.1rem; color: var(--krem); }
+.info.redup { margin-top: 14px; font-size: 1rem; opacity: 0.8; }
+
+/* video menyatu dengan latar: sisi kirinya memudar */
+.video-kanan { position: relative; min-height: 100%; }
+
+.video-kanan video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 50%;   /* geser kalau karakter kepotong */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28%);
+}
+
+/* tombol toggle di kanan atas, di atas video */
+.menu-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 13, 11, 0.45);
+  color: var(--teks);
+  font-size: 1.3rem;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease;
+}
+.menu-btn:hover { background: var(--aksen); color: var(--bg); }
+
+.menu-panel {
+  position: absolute;
+  top: 76px;
+  right: 20px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 8px;
+  min-width: 170px;
+  border-radius: 16px;
+  background: rgba(15, 13, 11, 0.7);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.menu-panel a {
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: var(--teks);
+}
+.menu-panel a:hover { background: var(--aksen); color: var(--bg); text-decoration: none; }
+
+@media (max-width: 800px) {
+  .hero-full { grid-template-columns: 1fr; grid-template-rows: 55vh auto; grid-template-rows: 55svh auto; }
+  .video-kanan { order: -1; }
+  .video-kanan video {
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  }
+  .teks-kiri { padding: 10px 24px 40px; }
+  .hero-mini { grid-template-columns: 1fr; grid-template-rows: 200px auto; }
+  .hero-mini .video-kanan { order: -1; }
+  .teks-mini { padding: 10px 24px 30px; }
+  .cv .baris { grid-template-columns: 1fr; }
+}
+
+
+/* =========================================
+   3. HALAMAN DALAM (web/, animasi/)
+   ========================================= */
+header.kecil {
+  background: var(--card);
+  text-align: center;
+  padding: 40px 10px 10px;
+}
+header.kecil h1 { font-size: clamp(1.4rem, 4vw, 1.8rem); }
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+nav a {
+  background: var(--card2);
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: background 0.3s ease;
+}
+nav a:hover { background: var(--aksen); color: var(--bg); text-decoration: none; }
+nav a[aria-current="page"] { background: var(--aksen); color: var(--bg); }
+
+main { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.grid-animasi {
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 330px));
+  justify-content: center;
+}
+
+footer { background: var(--card); text-align: center; padding: 30px 20px; margin-top: 40px; }
+footer p { margin: 0 0 8px; }
+
+
+/* =========================================
+   4. KARTU KARYA (animasi, web)
+   ========================================= */
+.kartu-karya {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kartu-karya h2 { margin: 4px 0 0; font-size: 1.1rem; }
+.kartu-karya p { margin: 0; }
+.sub { font-size: 0.85rem; opacity: 0.8; }
+
+.tombol {
+  align-self: flex-start;
+  background: var(--aksen);
+  color: var(--bg);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: bold;
+}
+.tombol:hover { text-decoration: none; opacity: 0.85; }
+
+.video { border-radius: 8px; overflow: hidden; }
+.video.yt { aspect-ratio: 16 / 9; }
+.video.ig { height: 460px; }
+.video.tiktok { aspect-ratio: 325 / 578; }
+.video.threads { min-height: 120px; }
+.video iframe { width: 100%; height: 100%; border: 0; }
+
+.preview {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+}
+.preview iframe {
+  width: 400%;
+  height: 400%;
+  border: 0;
+  transform: scale(0.25);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+
+/* =========================================
+   5. DASHBOARD (admin/)
+   ========================================= */
+.panel { background: var(--card); padding: 24px; margin: 24px 0; border-radius: 16px; }
+.panel label { display: block; margin: 12px 0 4px; }
+
+.panel input, .panel select, .panel textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--card2);
+  background: var(--bg);
+  color: var(--teks);
+  font: inherit;
+}
+
+.panel button {
+  margin-top: 14px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--aksen);
+  color: var(--bg);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.baris-karya {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.baris-karya button { margin: 0; padding: 6px 14px; }
+
+/* ===== HEADER HALAMAN DALAM (video mini) ===== */
+.hero-mini {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  min-height: 280px;
+  overflow: hidden;
+  background: var(--latar);
+}
+
+.teks-mini {
+  align-self: center;
+  padding: 30px 40px 30px max(40px, 6vw);
+  position: relative;
+  z-index: 1;
+}
+
+.teks-mini h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: 0; }
+.teks-mini .info a { color: var(--krem); }
+.teks-mini .info a:hover { color: var(--aksen); }
+
+.hero-mini .video-kanan video { object-position: 45% 40%; }
+
+/* ===== LINK SOSMED ===== */
+.sosmed {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 10px;
+}
+.sosmed a { color: var(--krem); }
+.sosmed a:hover { color: var(--aksen); }
+
+.teks-kiri .sosmed { justify-content: flex-start; margin: 26px 0 0; }
+
+/* ===== LINK "LEBIH LANJUT" ===== */
+.lanjut { display: inline-block; margin-top: 18px; font-weight: bold; }
+
+/* ===== TENTANG / CV ===== */
+.tentang { max-width: 900px; margin: 0 auto; padding: 70px 24px 20px; }
+.tentang h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 28px; }
+
+.cv { display: grid; gap: 14px; margin: 0; }
+
+.cv .baris {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 6px 24px;
+  background: var(--card);
+  padding: 18px 22px;
+  border-radius: 14px;
+}
+
+.cv dt { color: var(--aksen); font-weight: bold; }
+.cv dd { margin: 0; }
+
+.cv dd a {
+  color: var(--teks);
+  text-decoration: underline;
+  text-decoration-color: var(--aksen);
+  text-underline-offset: 3px;
+}
+.cv dd a:hover { color: var(--aksen); }
+
+.sublabel { margin: 0 0 4px; font-size: 0.85rem; opacity: 0.75; }
+.sublabel:not(:first-child) { margin-top: 12px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.chips li { background: var(--card2); padding: 4px 14px; border-radius: 999px; font-size: 0.9rem; }
+
+.polos { list-style: none; padding: 0; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+/* ===== TOMBOL CV ===== */
+.tentang-atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.tentang-atas h2 { margin: 0; }
+
+.tombol-cv {
+  background: var(--aksen);
+  color: var(--bg);
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.tombol-cv:hover { opacity: 0.85; }
+
+/* ===== TAMPILAN SAAT DICETAK / JADI PDF ===== */
+@media print {
+  body { background: #fff; color: #000; }
+  .hero-full, footer, .tombol-cv, .menu-btn, .menu-panel { display: none !important; }
+  .tentang { padding: 0; max-width: none; }
+  .tentang h2 { color: #000; }
+  .cv .baris { background: none; padding: 6px 0; border-radius: 0; break-inside: avoid; grid-template-columns: 140px 1fr; }
+  .cv dt { color: #000; }
+  .cv dd a { color: #000; text-decoration: none; }
+  .chips li { background: none; border: 1px solid #999; color: #000; }
+}
